@@ -1,0 +1,84 @@
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  background: #ffffff;
+  color: #1a3d7c;
+  padding: 0.5rem 1rem;
+  border: 2px solid #1a3d7c;
+}
+.skip-link:focus { top: 0.5rem; }
+
+main ul a {
+  color: #1a3d7c;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+main ul a:hover {
+  text-decoration: underline;
+}
+
+/* header and navigation */
+header { background: #1a3d7c; color: #ffffff; padding: 0.75rem 1rem; }
+header p { font-size: 1.25rem; font-weight: bold; margin: 0 0 0.5rem; }
+
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+nav a {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+/* current page is bold and underlined, not colour alone */
+nav a[aria-current="page"] { font-weight: bold; text-decoration: underline; }
+
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+
+/* thick high contrast outline on everything focused with the keyboard */
+:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; box-shadow: 0 0 0 5px #000000; }
+
+/* forms */
+.form-row { margin-bottom: 1.25rem; }
+label, legend { display: block; font-weight: bold; margin-bottom: 0.25rem; }
+input:not([type="radio"]), select, textarea {
+  width: 100%;
+  max-width: 28rem;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  font: inherit;
+  border: 2px solid #595959;
+  border-radius: 0.25rem;
+}
+fieldset { max-width: 28rem; box-sizing: border-box; }
+fieldset label { display: inline-block; font-weight: normal; margin-right: 1rem; }
+
+button { font: inherit; padding: 0.6rem 1.2rem; color: #ffffff; background: #1a3d7c; border: 0; border-radius: 0.25rem; cursor: pointer; }
+
+/* messages always start with a word, so colour is never the only clue */
+.error-summary { border: 3px solid #a30000; background: #fdecea; padding: 1rem; margin-bottom: 1.5rem; }
+.error-summary h2 { margin-top: 0; color: #a30000; }
+.success-message { border: 3px solid #0b5d1e; background: #e6f4ea; color: #0b5d1e; font-weight: bold; padding: 1rem; }
+.success-message::before { content: "Success: "; }
+.info-message { font-weight: bold; }
+
+/* table scrolls inside its box on narrow screens */
+.table-wrapper { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; }
+caption { text-align: left; font-weight: bold; }
+th, td { border: 1px solid #595959; padding: 0.5rem; text-align: left; }
+
+/* bigger screens */
+@media (min-width: 48rem) {
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header p { margin: 0; }
+}
+
+/* the hidden attribute must always win, even over display: flex on the header */
+[hidden] {
+  display: none !important;
+}

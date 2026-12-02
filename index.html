@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leave Request Tracker</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header id="app-header" hidden>
+      <p>Leave Request Tracker</p>
+      <nav aria-label="Main">
+        <ul>
+          <li>
+            <a href="#dashboard" class="nav-link" data-page="dashboard"
+              >Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="#add" class="nav-link" data-page="add">Add request</a>
+          </li>
+          <li>
+            <a href="#records" class="nav-link" data-page="records"
+              >View requests</a
+            >
+          </li>
+          <li><a href="#login" id="sign-out-btn">Sign out</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- ================= LOGIN PAGE ================= -->
+      <section id="page-login" class="page-section" hidden>
+        <h1 tabindex="-1">Sign in</h1>
+        <p>
+          Use any username and password to sign in (this is a demonstration).
+        </p>
+
+        <div
+          id="login-error-box"
+          class="error-summary"
+          role="alert"
+          tabindex="-1"
+          hidden
+        >
+          <h2>There is a problem</h2>
+          <ul></ul>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="form-row">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              autocomplete="username"
+              required
+              pattern=".*\S.*"
+              data-error="Enter your username."
+            />
+          </div>
+          <div class="form-row">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+              data-error="Enter your password."
+            />
+          </div>
+          <button type="submit">Sign in</button>
+        </form>
+        <p id="login-status" class="info-message" role="status"></p>
+      </section>
+
+      <!-- ================= DASHBOARD PAGE ================= -->
+      <section id="page-dashboard" class="page-section" hidden>
+        <h1 tabindex="-1">Dashboard</h1>
+        <p>You are signed in. Choose a task below.</p>
+        <h2>What would you like to do?</h2>
+        <ul>
+          <li>
+            <a href="#add" class="nav-link" data-page="add"
+              >Add a leave request</a
+            >
+          </li>
+          <li>
+            <a href="#records" class="nav-link" data-page="records"
+              >View and search leave requests</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <!-- ================= ADD REQUEST PAGE ================= -->
+      <section id="page-add" class="page-section" hidden>
+        <h1 tabindex="-1">Add a leave request</h1>
+        <p>All fields are required except the note.</p>
+
+        <div
+          id="add-error-box"
+          class="error-summary"
+          role="alert"
+          tabindex="-1"
+          hidden
+        >
+          <h2>There is a problem</h2>
+          <ul></ul>
+        </div>
+
+        <form id="leave-form" novalidate>
+          <div class="form-row">
+            <label for="fullName">Employee full name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              required
+              pattern=".*\S.*"
+              data-error="Enter the employee's full name."
+            />
+          </div>
+          <div class="form-row">
+            <label for="department">Department</label>
+            <select
+              id="department"
+              name="department"
+              required
+              data-error="Choose a department."
+            >
+              <option value="">Choose a department</option>
+              <option>Finance</option>
+              <option>HR</option>
+              <option>IT</option>
+              <option>Marketing</option>
+              <option>Operations</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="leaveType">Type of leave</label>
+            <select
+              id="leaveType"
+              name="leaveType"
+              required
+              data-error="Choose a type of leave."
+            >
+              <option value="">Choose a type of leave</option>
+              <option>Annual leave</option>
+              <option>Sick leave</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="startDate">First day of leave</label>
+            <input
+              type="date"
+              id="startDate"
+              name="startDate"
+              required
+              data-error="Enter the first day of leave."
+            />
+          </div>
+          <div class="form-row">
+            <label for="endDate">Last day of leave</label>
+            <input
+              type="date"
+              id="endDate"
+              name="endDate"
+              required
+              data-error="Enter the last day of leave."
+            />
+          </div>
+          <div class="form-row">
+            <fieldset>
+              <legend>Priority</legend>
+              <label
+                ><input type="radio" name="priority" value="Normal" checked />
+                Normal</label
+              >
+              <label
+                ><input type="radio" name="priority" value="Urgent" />
+                Urgent</label
+              >
+            </fieldset>
+          </div>
+          <details class="form-row">
+            <summary>Add a note (optional)</summary>
+            <label for="note">Note</label>
+            <textarea id="note" name="note" rows="3"></textarea>
+          </details>
+          <button type="submit">Save request</button>
+        </form>
+        <p id="add-status" class="info-message" role="status"></p>
+      </section>
+
+      <!-- ================= RECORDS PAGE ================= -->
+      <section id="page-records" class="page-section" hidden>
+        <h1 tabindex="-1">Leave requests</h1>
+
+        <div class="form-row">
+          <label for="search">Search by employee name</label>
+          <input type="text" id="search" />
+        </div>
+        <p id="records-status" class="info-message" role="status">
+          Loading requests...
+        </p>
+
+        <div
+          class="table-wrapper"
+          tabindex="0"
+          role="region"
+          aria-label="Leave requests table"
+        >
+          <table>
+            <caption>
+              Leave requests, earliest first day at the top
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Department</th>
+                <th scope="col">Type of leave</th>
+                <th scope="col">First day</th>
+                <th scope="col">Last day</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
